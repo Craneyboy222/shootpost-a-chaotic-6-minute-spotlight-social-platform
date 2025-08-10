@@ -1,0 +1,39 @@
+/* Global styles */
+body {
+  @apply bg-gray-50 text-gray-900 font-sans antialiased;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  @apply text-blue-600 hover:underline;
+  text-decoration: none;
+}
+
+button {
+  @apply bg-blue-500 text-white rounded px-4 py-2 hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400;
+}
+
+input, textarea {
+  @apply border border-gray-300 rounded px-3 py-2 w-full focus:outline-none focus:border-blue-500;
+  transition: border-color 0.2s;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+[role='alert'] {
+  @apply bg-red-100 border-l-4 border-red-500 text-red-700 p-4;
+}
+
+.hidden {
+  display: none;
+}

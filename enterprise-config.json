@@ -1,0 +1,17 @@
+{
+  "security": {
+    "cors": true,
+    "rateLimit": {
+      "windowMs": 15,
+      "maxRequests": 100
+    },
+    "helmet": true
+  },
+  "performance": {
+    "compression": true,
+    "caching": {
+      "enabled": true,
+      "ttl": 3600
+    }
+  }
+}

@@ -1,0 +1,133 @@
+openapi: 3.0.0
+info:
+  title: Enterprise Application API
+  description: API documentation for the enterprise application
+  version: 1.0.0
+  contact:
+    name: API Support
+    url: http://www.example.com/support
+    email: support@example.com
+servers:
+  - url: http://localhost:5000
+    description: Local server
+paths:
+  /posts:
+    get:
+      summary: Retrieve current spotlight post
+      responses:
+        '200':
+          description: Successful operation
+        '500':
+          description: Internal server error
+    post:
+      summary: Create a new post
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user_id:
+                  type: integer
+                content:
+                  type: string
+      responses:
+        '201':
+          description: Post created
+        '400':
+          description: Invalid input
+        '500':
+          description: Internal server error
+  /users/{id}:
+    get:
+      summary: Retrieve user profile
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Successful operation
+        '404':
+          description: User not found
+        '500':
+          description: Internal server error
+  /users/{id}/decorate:
+    post:
+      summary: Add decoration to user profile
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                decoration:
+                  type: string
+      responses:
+        '200':
+          description: Decoration added
+        '400':
+          description: Invalid input
+        '500':
+          description: Internal server error
+  /posts/{id}/comments:
+    post:
+      summary: Add a comment to a post
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user_id:
+                  type: integer
+                content:
+                  type: string
+      responses:
+        '201':
+          description: Comment added
+        '400':
+          description: Invalid input
+        '500':
+          description: Internal server error
+  /search:
+    get:
+      summary: Search for users or posts
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful operation
+        '400':
+          description: Invalid input
+        '500':
+          description: Internal server error
+  /explore:
+    get:
+      summary: Randomly explore posts and users
+      responses:
+        '200':
+          description: Successful operation
+        '500':
+          description: Internal server error

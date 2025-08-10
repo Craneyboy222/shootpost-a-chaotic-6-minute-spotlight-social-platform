@@ -1,0 +1,9 @@
+{
+  "ai": {
+    "enableContentModeration": true,
+    "analytics": {
+      "userEngagement": true,
+      "trendAnalysis": true
+    }
+  }
+}
